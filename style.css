@@ -1,0 +1,560 @@
+/* =========================
+   BIRTHDAY GAME - STYLE.CSS
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    height:100%;
+}
+
+body{
+    overflow-x:hidden;
+    min-height:100vh;
+    min-height:100dvh;
+
+    background:linear-gradient(
+        180deg,
+        #ffd6e8,
+        #ffe8f2,
+        #fff5fb
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+    padding:max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+
+/* Floating Clouds */
+
+.cloud{
+    position:fixed;
+    background:white;
+    border-radius:100px;
+    opacity:.8;
+    animation:floatCloud 35s linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+
+.cloud::before,
+.cloud::after{
+    content:'';
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:55px;
+    height:55px;
+    top:-25px;
+    left:15px;
+}
+
+.cloud::after{
+    width:70px;
+    height:70px;
+    top:-35px;
+    right:20px;
+}
+
+.cloud1{
+    width:150px;
+    height:50px;
+    left:-200px;
+    top:12%;
+}
+
+.cloud2{
+    width:170px;
+    height:60px;
+    left:-350px;
+    top:40%;
+    animation-delay:10s;
+}
+
+.cloud3{
+    width:180px;
+    height:55px;
+    left:-300px;
+    top:70%;
+    animation-delay:20s;
+}
+
+@keyframes floatCloud{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(160vw);
+    }
+
+}
+
+/* Screens (Welcome / Quiz / Ending) act as the main card */
+
+.screen{
+
+    width:100%;
+    max-width:650px;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.15);
+
+    position:relative;
+
+    z-index:2;
+
+    max-height:90vh;
+    max-height:90dvh;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+
+}
+
+.screen.hidden{
+    display:none;
+}
+
+/* Titles */
+
+h1{
+
+    color:#ff4f8b;
+
+    font-size:clamp(26px, 7vw, 42px);
+
+    margin-bottom:20px;
+
+    line-height:1.3;
+
+}
+
+h2{
+
+    color:#ff4f8b;
+
+    font-size:clamp(18px, 5vw, 24px);
+
+    margin-bottom:25px;
+
+    line-height:1.4;
+
+}
+
+p{
+
+    color:#555;
+
+    line-height:1.6;
+
+    font-size:clamp(15px, 4vw, 18px);
+
+}
+
+/* Buttons */
+
+button{
+
+    background:#ff5e95;
+
+    color:white;
+
+    border:none;
+
+    border-radius:50px;
+
+    padding:14px 28px;
+
+    margin:8px;
+
+    font-size:clamp(15px, 4vw, 18px);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    min-height:48px;
+
+    touch-action:manipulation;
+
+    -webkit-user-select:none;
+    user-select:none;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+    background:#ff3f82;
+
+}
+
+button:active{
+
+    transform:scale(.95);
+
+}
+
+/* Hidden */
+
+.hidden{
+
+    display:none;
+
+}
+
+/* Correct Message */
+
+.correct{
+
+    color:#19a35a;
+
+    font-weight:bold;
+
+    animation:pop .4s;
+
+}
+
+/* Wrong */
+
+.wrong{
+
+    color:#ff3d3d;
+
+    font-weight:bold;
+
+    animation:shake .4s;
+
+}
+
+/* Answers (dynamically generated quiz option buttons) */
+
+#answers{
+
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin-top:20px;
+
+}
+
+#answers button{
+
+    width:100%;
+    margin:0;
+
+}
+
+/* Calendar Question */
+
+#calendarSection{
+
+    margin-top:20px;
+
+}
+
+#calendarSection h3{
+
+    color:#ff4f8b;
+    font-size:clamp(15px, 4vw, 18px);
+    margin-bottom:15px;
+
+}
+
+.calendar{
+
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:8px;
+    max-width:420px;
+    margin:0 auto;
+
+}
+
+.calendar div{
+
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#ffe8f2;
+    color:#ff4f8b;
+    font-weight:600;
+    font-size:clamp(13px, 3.5vw, 16px);
+
+    border-radius:10px;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-user-select:none;
+    user-select:none;
+
+    transition:.2s;
+
+}
+
+.calendar div:active{
+
+    transform:scale(.9);
+    background:#ffd0e4;
+
+}
+
+/* Hearts */
+
+.hearts{
+
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    overflow:hidden;
+
+}
+
+.heart{
+
+    position:fixed;
+
+    color:#ff5e95;
+
+    font-size:26px;
+
+    animation:heartFloat 4s linear forwards;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:translateY(0) scale(1);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-300px) scale(1.8);
+
+        opacity:0;
+
+    }
+
+}
+
+/* Pop */
+
+@keyframes pop{
+
+    0%{
+
+        transform:scale(.5);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* Shake */
+
+@keyframes shake{
+
+0%{transform:translateX(0);}
+20%{transform:translateX(-8px);}
+40%{transform:translateX(8px);}
+60%{transform:translateX(-8px);}
+80%{transform:translateX(8px);}
+100%{transform:translateX(0);}
+
+}
+
+/* Photo Gallery */
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+
+gap:12px;
+
+margin-top:30px;
+
+}
+
+.gallery img{
+
+width:100%;
+aspect-ratio:1 / 1;
+object-fit:cover;
+
+border-radius:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+transition:.3s;
+
+}
+
+.gallery img:active{
+
+    transform:scale(.97);
+
+}
+
+/* Ending Title */
+
+.ending-title{
+
+    color:#ff4f8b;
+
+    font-size:clamp(24px, 6.5vw, 38px);
+
+    margin-bottom:10px;
+
+    line-height:1.3;
+
+}
+
+/* Love Letter */
+
+.letter{
+
+    margin-top:25px;
+    padding:20px;
+    background:#fff0f6;
+    border-radius:20px;
+    text-align:left;
+
+}
+
+.letter p{
+
+    margin-bottom:12px;
+
+}
+
+.letter p:last-child{
+
+    margin-bottom:0;
+    text-align:center;
+    font-weight:600;
+
+}
+
+/* Confetti canvas */
+
+#confetti{
+
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+
+}
+
+/* =========================
+   MOBILE BREAKPOINTS
+========================= */
+
+@media (max-width:600px){
+
+    .screen{
+
+        padding:28px 20px;
+        border-radius:22px;
+
+    }
+
+    .calendar{
+
+        gap:6px;
+        max-width:100%;
+
+    }
+
+    .gallery{
+
+        grid-template-columns:repeat(2, 1fr);
+
+    }
+
+}
+
+@media (max-width:380px){
+
+    .screen{
+
+        padding:22px 16px;
+
+    }
+
+    .calendar{
+
+        gap:5px;
+
+    }
+
+    button{
+
+        padding:12px 22px;
+
+    }
+
+}
+
+/* Respect very short viewports (landscape phones) */
+
+@media (max-height:500px){
+
+    .screen{
+
+        max-height:95vh;
+        max-height:95dvh;
+        padding:20px;
+
+    }
+
+    .gallery{
+
+        grid-template-columns:repeat(3, 1fr);
+
+    }
+
+}
